@@ -3,6 +3,7 @@
 namespace Tests\LaraStrict\Unit\Database;
 
 use PHPUnit\Framework\TestCase;
+use Random\Randomizer;
 use Symfony\Component\Process\Process;
 
 /**
@@ -12,7 +13,7 @@ final class TransactionExceptionTest extends TestCase
 {
     public function testTransactionExceptionContracts(): void
     {
-        $directory = sys_get_temp_dir() . '/larastrict-transaction-' . bin2hex(random_bytes(8));
+        $directory = sys_get_temp_dir() . '/larastrict-transaction-' . bin2hex((new Randomizer())->getBytes(8));
         self::assertTrue(mkdir($directory));
         $config = $directory . '/phpstan.neon';
         $example = $directory . '/example.php';
