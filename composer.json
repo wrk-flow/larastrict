@@ -25,7 +25,8 @@
         "psr/simple-cache": "^3.0"
     },
     "require-dev": {
-        "larastrict/conventions": "^v2.0.1",
+        "larastrict/conventions": "~2.0.1",
+        "strictphp/conventions": "~2.0.2",
         "ext-pdo": "*",
         "ext-sqlite3": "*",
         "jetbrains/phpstorm-attributes": "^1.2",

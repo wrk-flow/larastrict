@@ -16,7 +16,7 @@ class AbstractExpectationCallMapTest extends AssertExpectationTestCase
     public function testSupportsNullableArray(): void
     {
         $this->expectExceptionMessage(
-            'Expectation for [Tests\LaraStrict\Unit\Testing\TestExpectationCallMap@execute] not set for a n (3) call',
+            'Expectation for [' . TestExpectationCallMap::class . '@execute] not set for a n (3) call',
         );
 
         $testExpectation1 = new TestExpectation(0);
@@ -52,7 +52,7 @@ class AbstractExpectationCallMapTest extends AssertExpectationTestCase
 
     public function testManagerAssertCalledShouldBeCalled(): void
     {
-        $this->expectManagerExceptionMessage = '[Tests\LaraStrict\Unit\Testing\TestExpectation] expected 1 call/s but was called <0> time/s';
+        $this->expectManagerExceptionMessage = '[' . TestExpectation::class . '] expected 1 call/s but was called <0> time/s';
         new TestExpectationCallMap([new TestExpectation(1)]);
     }
 
@@ -125,6 +125,6 @@ class AbstractExpectationCallMapTest extends AssertExpectationTestCase
 
     protected function expectCalledTwice(): void
     {
-        $this->expectManagerExceptionMessage = '[Tests\LaraStrict\Unit\Testing\TestExpectation] expected 2 call/s but was called <1> time/s';
+        $this->expectManagerExceptionMessage = '[' . TestExpectation::class . '] expected 2 call/s but was called <1> time/s';
     }
 }

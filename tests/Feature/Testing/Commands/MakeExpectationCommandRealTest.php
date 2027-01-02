@@ -86,7 +86,7 @@ class MakeExpectationCommandRealTest extends TestCase
             $this->fail('Exception not raised - second value should not match.');
         } catch (ExpectationFailedException $expectationFailedException) {
             $this->assertStringContainsString(
-                'Expectation for [Tests\LaraStrict\Feature\Testing\Commands\MakeExpectationCommand\SimpleActionContractAssert@execute] failed for a n (3) call',
+                'Expectation for [' . SimpleActionContractAssert::class . '@execute] failed for a n (3) call',
                 $expectationFailedException->getMessage(),
                 'Should contain debug message',
             );
@@ -97,7 +97,7 @@ class MakeExpectationCommandRealTest extends TestCase
             $this->fail('Exception not raised - missing expectation for the call!');
         } catch (Exception $exception) {
             $this->assertEquals(
-                'Expectation for [Tests\LaraStrict\Feature\Testing\Commands\MakeExpectationCommand\SimpleActionContractAssert@execute] not set for a n (4) call',
+                'Expectation for [' . SimpleActionContractAssert::class . '@execute] not set for a n (4) call',
                 $exception->getMessage(),
             );
         }
