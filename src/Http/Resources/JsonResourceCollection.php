@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LaraStrict\Http\Resources;
 
 use Illuminate\Contracts\Container\Container;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class JsonResourceCollection extends AnonymousResourceCollection
@@ -19,6 +20,8 @@ class JsonResourceCollection extends AnonymousResourceCollection
     }
 
     /**
+     * @param Request $request
+     *
      * @return array<array-key, mixed>
      */
     public function toArray($request)

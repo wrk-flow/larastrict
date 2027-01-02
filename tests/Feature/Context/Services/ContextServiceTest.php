@@ -28,7 +28,7 @@ class ContextServiceTest extends TestCase
                     context: new TestDependencyContext(value: 'test'),
                     assert: static fn (TestValue $value) => $self->assertEquals('test', $value->value),
                     callHook: static fn (Closure $getValue) => $getValue('test'),
-                    expectedCacheKey: 'Tests\LaraStrict\Feature\Context\Services\TestDependencyContext-test',
+                    expectedCacheKey: TestDependencyContext::class . '-test',
                 ),
             ],
             [
@@ -36,7 +36,7 @@ class ContextServiceTest extends TestCase
                     context: new TestNoDependencyContext(value: 'test'),
                     assert: static fn (TestValue $value) => $self->assertEquals('test', $value->value),
                     callHook: static fn (Closure $getValue) => $getValue(),
-                    expectedCacheKey: 'Tests\LaraStrict\Feature\Context\Services\TestNoDependencyContext-test',
+                    expectedCacheKey: TestNoDependencyContext::class . '-test',
                 ),
             ],
             [
@@ -52,7 +52,7 @@ class ContextServiceTest extends TestCase
                             },
                         ),
                     ),
-                    expectedCacheKey: 'Tests\LaraStrict\Feature\Context\Services\IsContext-1',
+                    expectedCacheKey: IsContext::class . '-1',
                 ),
             ],
             [
@@ -68,7 +68,7 @@ class ContextServiceTest extends TestCase
                             },
                         ),
                     ),
-                    expectedCacheKey: 'Tests\LaraStrict\Feature\Context\Services\IsContext-1',
+                    expectedCacheKey: IsContext::class . '-1',
                 ),
             ],
         ];

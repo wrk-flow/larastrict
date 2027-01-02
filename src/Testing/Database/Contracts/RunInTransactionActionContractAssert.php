@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace LaraStrict\Testing\Database\Contracts;
 
@@ -9,6 +7,9 @@ use LaraStrict\Database\Contracts\RunInTransactionActionContract;
 use LaraStrict\Testing\Assert\AbstractExpectationCallsMap;
 use PHPUnit\Framework\Assert;
 
+/**
+ * Exercise synchronous transaction callbacks and retries without a database.
+ */
 class RunInTransactionActionContractAssert extends AbstractExpectationCallsMap implements RunInTransactionActionContract
 {
     /**
@@ -25,6 +26,7 @@ class RunInTransactionActionContractAssert extends AbstractExpectationCallsMap i
      * @template T
      *
      * @param Closure():T $callback
+     * @param-immediately-invoked-callable $callback
      *
      * @return T
      */

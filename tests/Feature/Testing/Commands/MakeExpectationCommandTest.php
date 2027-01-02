@@ -153,7 +153,7 @@ class MakeExpectationCommandTest extends TestCase
     public function testMethodDoesNotExistsDefaultValue(): void
     {
         $this->expectExceptionMessage(
-            'Class Tests\LaraStrict\Feature\Testing\Commands\MakeExpectationCommand\NoMethods does not contain any public',
+            'Class ' . NoMethods::class . ' does not contain any public',
         );
         $this->assertCommand(expectedResult: 1, class: NoMethods::class, expectComposerJson: false);
     }
@@ -411,7 +411,7 @@ class MakeExpectationCommandTest extends TestCase
             $contents = str_replace(
                 [
                     ': MultiFunctionContract',
-                    ': \\Tests\\LaraStrict\\Feature\\Testing\\Commands\\MakeExpectationCommand\\MultiFunctionContract',
+                    ': \\' . MultiFunctionContract::class,
                 ],
                 ': self',
                 $contents,
