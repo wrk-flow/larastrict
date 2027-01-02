@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\LaraStrict\Feature\Http\Resources;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -19,6 +20,8 @@ class MessageJsonResource extends JsonResource
     }
 
     /**
+     * @param Request $request
+     *
      * @return array<array-key, mixed>
      */
     public function toArray($request)

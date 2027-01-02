@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LaraStrict\Database\Models\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
+use Illuminate\Database\Eloquent\Model;
 use LaraStrict\Core\Helpers\Value;
 
 /**
@@ -27,7 +28,10 @@ final readonly class FloatCast implements CastsAttributes
     ) {
     }
 
-    public function get($model, string $key, $value, array $attributes): ?float
+    /**
+     * @param Model $model
+     */
+    public function get($model, string $key, mixed $value, array $attributes): ?float
     {
         // PDO can return native integers and floats for numeric columns.
         if ($value === null || $value === '' || is_numeric($value) === false) {
@@ -37,6 +41,9 @@ final readonly class FloatCast implements CastsAttributes
         return (float) $value;
     }
 
+    /**
+     * @param Model $model
+     */
     public function set($model, string $key, $value, array $attributes): ?string
     {
         $floatVal = Value::toFloat((string) $value);

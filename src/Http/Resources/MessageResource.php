@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LaraStrict\Http\Resources;
 
+use Illuminate\Http\Request;
 use LaraStrict\Http\Enums\HttpMessage;
 
 /**
@@ -14,6 +15,8 @@ class MessageResource extends JsonResource
     public static $wrap;
 
     /**
+     * @param Request $request
+     *
      * @return array<array-key, mixed>
      */
     public function toArray($request)
